@@ -41,7 +41,7 @@ class Checkpointer:
     ) -> nn.Module:
         """Loads the model from the `ckpt_dir/epoch/model.pt` file."""
         ckpt_path = os.path.join(self._ckpt_dir, "model-{}.pt".format(epoch))
-        ckpt = torch.load(ckpt_path, map_location=self._device)
+        ckpt = torch.load(ckpt_path, map_location=self._device, weights_only=False)
         constructor = ckpt['class']
         constructor_args = inspect.getfullargspec(constructor).args
         args = {k: v for k, v in ckpt['attributes'].items() if k in constructor_args}
